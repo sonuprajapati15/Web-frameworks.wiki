@@ -35,7 +35,7 @@ Suppose you set `server.tomcat.threads.max = 200`:
 - Health checks may also queue and time out, causing pods or containers to be restarted in orchestrated environments.
 
 **Blocking API Calls:**
-- A thread that waits on IO (like an API call) is unavailable for other work.
+- A thread that waits on IO (like an API call, reading data from file or stream) is unavailable for other work.
 - High blocking time reduces real concurrency, even with a large thread pool.
 
 **CPU & RAM Impact:**
@@ -58,11 +58,11 @@ Suppose you set `server.tomcat.threads.max = 200`:
 
 ## Best Practices: Thread Pool Configuration
 
-- For CPU-bound tasks: `maxThreads = 4 × CPU cores`.
+- For CPU-bound tasks: `maxThreads = 4 × CPU cores` (depends on how cpu intense job you are performing).
 - For IO-bound tasks (APIs, DB): `maxThreads = 50–200`.
 
 **Async Programming:**  
-Use non-blocking IO (Spring WebFlux, `CompletableFuture`, `@Async`) for IO-heavy workloads. This lets you serve more requests with fewer threads.
+Use non-blocking IO (Spring WebFlux, `CompletableFuture`, `@Async`) for IO-heavy workloads. This lets you serve more requests with fewer threads.] [Read Threading Models](https://github.com/sonuprajapati15/Web-frameworks/wiki/Java-Servlet-3--Concurrency-System-Design-Patterns)
 
 **Resource Monitoring:**  
 Monitor and tune with tools like JVisualVM, JProfiler, or Prometheus.
@@ -93,8 +93,8 @@ ExecutorService cpuBoundExecutor = new ThreadPoolExecutor(
 **Example:**
 ```java
 ExecutorService ioBoundExecutor = new ThreadPoolExecutor(
-    10, // Core pool size
-    200, // Max pool size (tune as needed)
+    10, // Core pool size (as soon as requests comes, the minimum number of threads to keep alive)
+    200, // Max pool size (spawn to the max value only if the number of items in its queue exceeds queueCapacity)
     60L, TimeUnit.SECONDS,
     new LinkedBlockingQueue<Runnable>()
 );
@@ -135,22 +135,19 @@ Client           Tomcat (Thread Pool)     Application Code       External API
 
 ## Monitoring and Handling Rejections
 
-**1. Application Logs**
-- Log rejected/dropped requests with a `RejectedExecutionHandler`.
-
-**2. Metrics Collection with Spring Boot Actuator**
+**1. Metrics Collection with Spring Boot Actuator**
 - Monitor thread pool metrics: `tomcat.threads.active`, `tomcat.threads.config.max`, etc.
 - Monitor request metrics: `http.server.requests`.
 
-**3. External Monitoring Tools**
+**2. External Monitoring Tools**
 - Prometheus + Grafana for metrics.
 - ELK Stack for logs.
 - APMs (New Relic, Datadog) for deep insights.
 
-**4. Custom Monitoring**
+**3. Custom Monitoring**
 - Use Micrometer to count rejected requests.
 
-**5. Load Testing**
+**4. Load Testing**
 - Use tools like JMeter, Gatling, or k6 to simulate real-world traffic.
 
 ---
@@ -193,6 +190,3 @@ public TomcatServletWebServerFactory tomcatServletWebServerFactory() {
 
 **By understanding the interplay between connection threads, platform threads, and the nature of your workload, you can tune your Java application to handle high loads efficiently and reliably.**
 
----
-
-**Let me know if you want this formatted for a specific platform or need actual diagram images!**
