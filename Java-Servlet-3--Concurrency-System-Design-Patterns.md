@@ -96,7 +96,7 @@ public class SyncBlockingServlet extends HttpServlet {
 
 ### Tech Stack
 
-- Servlet 3+, Spring MVC, Tomcat/Jetty.
+- Servlet, Spring MVC, Tomcat/Jetty.
 
 ---
 
