@@ -1,5 +1,3 @@
-# Java Servlet 3+ Concurrency System Design Patterns
-
 ## Introduction
 
 This document details various concurrency models for Java web applications built on Servlet 3+ platforms. It covers how requests are processed, third-party API calls are handled, and data is stored in MongoDB, with a focus on thread management, IO blocking, optimizations, pros/cons, suitable tech stacks, and practical sequence diagrams (using Mermaid).  
