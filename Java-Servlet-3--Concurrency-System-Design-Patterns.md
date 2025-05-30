@@ -100,7 +100,7 @@ public class SyncBlockingServlet extends HttpServlet {
 
 ---
 
-## 2. Asynchronous Blocking Design with Future
+## 2. Asynchronous Blocking Design
 
 ### Description
 
