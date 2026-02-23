@@ -1,5 +1,3 @@
-# Async request handling for downstream third‑party API calls
-*(Servlet 3 Async + Spring MVC DeferredResult + routing patterns)*
 
 ## 1) Why async helps (the core problem)
 ### Synchronous (blocking) servlet model
