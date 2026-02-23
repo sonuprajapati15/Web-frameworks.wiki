@@ -3,6 +3,7 @@ Welcome to the Web-frameworks wiki!
 Pre-requisite
 * [Read Threading Models](https://github.com/sonuprajapati15/Web-frameworks/wiki/Java-Servlet-3--Concurrency-System-Design-Patterns)
 * [Modern Java Server Models](https://github.com/sonuprajapati15/Web-frameworks/wiki/Modern-Java-Server-Models)
+* [Async request handling for downstream third‑party API calls](https://github.com/sonuprajapati15/Web-frameworks/wiki/Async-request-handling-for-downstream-third%E2%80%91party-API-calls)
 
 ----
 
